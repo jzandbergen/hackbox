@@ -15,12 +15,13 @@ spec:
 
   containers:
   - name: hackbox
-    image: ghcr.io/jzandbergen/hackbox:latest
+    image: ghcr.io/jzandbergen/hackbox:v0.3.0
 
-    # privileged gives full access to the host kernel — useful for tcpdump,
-    # raw sockets, and other low-level debugging. Remove if not needed.
+    # NET_RAW/NET_ADMIN cover tcpdump, raw sockets and iproute2. Swap for
+    # `privileged: true` only if you need full host kernel access.
     securityContext:
-      privileged: true
+      capabilities:
+        add: ["NET_RAW", "NET_ADMIN"]
 
     resources:
       requests:
@@ -42,7 +43,7 @@ spec:
 
   # Use hostNetwork to share the node's network namespace — useful for
   # inspecting host-level traffic with tcpdump or testing node connectivity.
-  # hostNetwork: false
+  # hostNetwork: true
 
   # volumes:
   # - name: host-root
