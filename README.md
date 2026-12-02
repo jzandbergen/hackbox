@@ -5,7 +5,7 @@ A disposable container with network debugging tools for use in Kubernetes or Doc
 ## Quickstart — disposable shell
 
 ```
-kubectl run hackbox --rm -it --image ghcr.io/jzandbergen/hackbox:latest -- bash
+kubectl run hackbox --rm -it --image ghcr.io/jzandbergen/hackbox:v0.3.0 -- bash
 ```
 
 ## Attach to an existing hackbox pod
@@ -18,7 +18,7 @@ kubectl attach hackbox -it
 
 ```
 kubectl run hackbox --rm -it \
-  --image ghcr.io/jzandbergen/hackbox:latest \
+  --image ghcr.io/jzandbergen/hackbox:v0.3.0 \
   --overrides='{"spec":{"nodeName":"<node-name>"}}' \
   -- bash
 ```
@@ -41,5 +41,5 @@ kubectl create -f deployments/daemonset.yaml
 ## Run in Docker
 
 ```
-docker run --rm -it ghcr.io/jzandbergen/hackbox:latest
+docker run --rm -it ghcr.io/jzandbergen/hackbox:v0.3.0
 ```
