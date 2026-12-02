@@ -19,8 +19,6 @@ Plugin 'vim-airline/vim-airline-themes'
 Plugin 'tpope/vim-surround'
 Plugin 'tpope/vim-repeat'
 Plugin 'Yggdroot/indentLine'
-Plugin 'terrastruct/d2-vim'
-Plugin 'earthly/earthly.vim'
 Plugin 'tpope/vim-fugitive'
 Plugin 'Raimondi/delimitMate'
 
@@ -95,7 +93,7 @@ silent! nmap <F2> :NERDTreeToggle<CR>
 """ let g:ycm_key_list_select_completion = ['<C-n>', '<Down>']
 """ let g:ycm_key_list_previous_completion = ['<C-p>', '<Up>']
 """ let g:SuperTabDefaultCompletionType = '<C-n>'
-""" 
+"""
 """ " better key bindings for UltiSnipsExpandTrigger
 """ let g:UltiSnipsExpandTrigger = "<tab>"
 """ let g:UltiSnipsJumpForwardTrigger = "<tab>"
