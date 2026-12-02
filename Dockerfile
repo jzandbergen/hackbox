@@ -5,7 +5,7 @@ ARG NATS_VERSION=0.5.2
 ARG MISE_VERSION=v2026.12.0
 ARG FZF_VERSION=v0.75.0
 ARG VUNDLE_REF=5548a1a937d4e72606520c7484cd384e6c76b565
-ARG PGDG_KEY_FINGERPRINT=B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8
+ARG PGDG_SIGNING_FPR=B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8
 ARG PG_CLIENT_VERSION=18
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -38,7 +38,7 @@ RUN install -d /usr/share/postgresql-common/pgdg && \
     curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc \
         -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc && \
     gpg --show-keys --with-colons /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
-        | grep -q "^fpr:::::::::${PGDG_KEY_FINGERPRINT}:" && \
+        | grep -q "^fpr:::::::::${PGDG_SIGNING_FPR}:" && \
     . /etc/os-release && \
     echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt ${VERSION_CODENAME}-pgdg main" \
         > /etc/apt/sources.list.d/pgdg.list && \
